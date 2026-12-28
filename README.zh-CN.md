@@ -8,7 +8,10 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[![版本](https://img.shields.io/badge/version-1.0.0-f97316)](https://github.com/ppgs8903/md2x-articles/releases)
+[![CI](https://github.com/ppgs8903/md2x-articles/actions/workflows/ci.yml/badge.svg)](https://github.com/ppgs8903/md2x-articles/actions/workflows/ci.yml)
+[![Tag](https://img.shields.io/github/v/tag/ppgs8903/md2x-articles?label=tag&color=f97316)](https://github.com/ppgs8903/md2x-articles/tags)
+[![Stars](https://img.shields.io/github/stars/ppgs8903/md2x-articles?style=social)](https://github.com/ppgs8903/md2x-articles/stargazers)
+[![Forks](https://img.shields.io/github/forks/ppgs8903/md2x-articles?style=social)](https://github.com/ppgs8903/md2x-articles/network/members)
 [![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![官网](https://img.shields.io/badge/website-md2x--articles-111111)](https://ppgs8903.github.io/md2x-articles/)
