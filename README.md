@@ -8,6 +8,18 @@
 
 独立开发的第三方工具，与 X Corp. 无关。
 
+## 截图
+
+模拟演示（示例文章）：
+
+| 编辑与预检 | 封面选择 |
+|---|---|
+| ![编辑与预检](docs/assets/demo-edit.png) | ![封面选择](docs/assets/demo-cover.png) |
+
+| 导入进度 | 设置 |
+|---|---|
+| ![导入进度](docs/assets/demo-progress.png) | ![设置](docs/assets/demo-settings.png) |
+
 ## 功能
 
 - 粘贴或导入 `.md` 文件，标题（frontmatter `title` / 首个 H1）和正文写入编辑器
