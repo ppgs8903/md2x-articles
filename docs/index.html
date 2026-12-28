@@ -10,6 +10,8 @@
 <meta property="og:image" content="https://ppgs8903.github.io/md2x-articles/assets/demo-edit.png">
 <meta property="og:url" content="https://ppgs8903.github.io/md2x-articles/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0f">
 <link rel="canonical" href="https://ppgs8903.github.io/md2x-articles/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "md2x-articles", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome", "description": "把 Markdown 一键导入 X Articles 长文的 Chrome 扩展：格式、图片、封面、链接按原文顺序落入。", "url": "https://ppgs8903.github.io/md2x-articles/"}</script>
 <link rel="icon" href="assets/icon.png">
@@ -21,7 +23,7 @@ body{background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,"PingFan
 header{position:sticky;top:0;background:rgba(11,11,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10}
 .nav{display:flex;align-items:center;gap:12px;height:64px}
 .nav img{width:36px;height:36px;border-radius:9px}
-.nav b{font-size:18px}.nav span{color:var(--muted);font-size:13px}
+.nav b{font-size:18px;white-space:nowrap}.nav a{white-space:nowrap}.nav span{color:var(--muted);font-size:13px}
 .nav .sp{flex:1}.nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}
 .nav a:hover{color:var(--text)}
 .btn{display:inline-block;background:var(--accent);color:#fff!important;padding:10px 22px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -33,7 +35,7 @@ header{position:sticky;top:0;background:rgba(11,11,15,.85);backdrop-filter:blur(
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero small{display:block;margin-top:16px;color:var(--muted)}
 .hero img.shot{width:100%;max-width:340px;height:auto;margin:0 auto;display:block;border-radius:var(--radius);border:1px solid var(--line)}
-section{padding:64px 0}
+section{padding:64px 0;scroll-margin-top:80px}html{scroll-behavior:smooth}body{background:radial-gradient(900px 500px at 80% -10%,rgba(249,115,22,.18),transparent 60%),var(--bg)}.card,.step,.shots figure{transition:transform .2s,border-color .2s}.card:hover,.step:hover{transform:translateY(-3px);border-color:#3a3a46}.btn:hover{filter:brightness(1.1)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 section h2{font-size:32px;letter-spacing:-.01em;margin-bottom:12px}
 section .sub{color:var(--muted);margin-bottom:36px;max-width:640px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -49,7 +51,7 @@ section .sub{color:var(--muted);margin-bottom:36px;max-width:640px}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600}details p{color:var(--muted);margin-top:8px;font-size:15px}
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;line-height:2}footer a{color:var(--muted)}footer a:hover{color:var(--text)}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:56px 0 40px}.nav a:not(.btn){display:none}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 0 36px;gap:32px}.nav a:not(.btn){display:none}.nav a[href='blog/']{display:inline}.nav span{display:none}.nav{gap:8px}.btn{padding:9px 16px}section{padding:44px 0}.wrap{padding:0 18px}}
 </style>
 </head>
 <body>
@@ -106,6 +108,11 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 <p class="sub">图片串行上传，间隔可在设置中调整（默认 1–6 秒随机）；正文分段写入。只操作你已打开的编辑页，不自动发布；页面出现平台提示时队列停下，请手动处理。Crop 确认和最后 Publish 都由你自己点。</p>
 </div></section>
 
+<section id="blog"><div class="wrap"><h2>博客</h2><p class="sub">教程与原理。</p><div class="grid">
+<div class="card"><h3><a href="blog/markdown-to-x-articles-guide.html" style="color:inherit;text-decoration:none">Markdown 导入 X 长文完整教程</a></h3><p>写 Markdown、连接图片文件夹、选封面到导入的完整步骤。</p></div>
+<div class="card"><h3><a href="blog/pacing-and-intervals.html" style="color:inherit;text-decoration:none">图片串行上传与随机间隔</a></h3><p>为什么导入要慢，间隔为什么可调。</p></div>
+<div class="card"><h3><a href="blog/x-articles-lexical-redesign.html" style="color:inherit;text-decoration:none">X Articles 改版 Lexical 适配</a></h3><p>旧工具失效原因与新版适配方法。</p></div>
+</div></div></section>
 <section id="faq"><div class="wrap">
 <h2>常见问题</h2><p class="sub">说 plain 的。</p>
 <details><summary>图片为什么要连接文件夹？</summary><p>Markdown 里只有相对路径，浏览器安全限制下插件不能静默读你的本地文件夹。首次授权一次，之后记住，点连接时弹窗定位到 Markdown 所在目录。</p></details>
@@ -114,6 +121,6 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 <details><summary>数据去哪了？</summary><p>全部本地处理，不上传服务器。远程图片只从原文链接下载。</p></details>
 </div></section>
 
-<footer><div class="wrap">md2x-articles v1.0.0 · Markdown → X Articles · 与 X Corp. 无关<br><a href="privacy.html">隐私政策 Privacy</a> · <a href="terms.html">服务条款 Terms</a> · <a href="disclaimer.html">免责声明 Disclaimer</a></div></footer>
+<footer><div class="wrap">md2x-articles v1.0.0 · <a href="https://github.com/ppgs8903/md2x-articles">GitHub</a> · <a href="blog/">博客</a><br> · Markdown → X Articles · 与 X Corp. 无关<br><a href="privacy.html">隐私政策 Privacy</a> · <a href="terms.html">服务条款 Terms</a> · <a href="disclaimer.html">免责声明 Disclaimer</a></div></footer>
 </body>
 </html>
