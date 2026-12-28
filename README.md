@@ -103,3 +103,12 @@ node test/connection.test.js
 ```
 
 Stack: React 18 + Zustand + TanStack Query/Virtual + React Hook Form + Zod for the panel, plain JS for the import engine.
+
+<details>
+<summary>Star History & Contributors</summary>
+
+[![Star History Chart](https://api.star-history.com/svg?repos=ppgs8903/md2x-articles&type=Date)](https://star-history.com/#ppgs8903/md2x-articles&Date)
+
+[![Contributors](https://contrib.rocks/image?repo=ppgs8903/md2x-articles)](https://github.com/ppgs8903/md2x-articles/graphs/contributors)
+
+</details>
