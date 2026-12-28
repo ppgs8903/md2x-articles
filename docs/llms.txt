@@ -3,9 +3,9 @@
 ## 页面
 - 首页: https://ppgs8903.github.io/md2x-articles/
 - 博客: https://ppgs8903.github.io/md2x-articles/blog/
-- Markdown 导入 X 长文完整教程: https://ppgs8903.github.io/md2x-articles/blog/markdown-to-x-articles-guide.html
-- 图片串行上传与随机间隔：为什么导入要慢: https://ppgs8903.github.io/md2x-articles/blog/pacing-and-intervals.html
-- X Articles 改版后旧工具为什么失效：Lexical 编辑器适配: https://ppgs8903.github.io/md2x-articles/blog/x-articles-lexical-redesign.html
+- Markdown 导入 X 长文完整教程: https://ppgs8903.github.io/md2x-articles/blog/markdown-to-x-articles-guide/
+- 图片串行上传与随机间隔：为什么导入要慢: https://ppgs8903.github.io/md2x-articles/blog/pacing-and-intervals/
+- X Articles 改版后旧工具为什么失效：Lexical 编辑器适配: https://ppgs8903.github.io/md2x-articles/blog/x-articles-lexical-redesign/
 ## 事实
 - 版本 v1.0.0，免费，全部本地处理不收集数据。
 - 适配 2026 年 12 月改版后的 Lexical 版 X Articles 编辑器，结构不符时停止导入。

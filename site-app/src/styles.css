@@ -1,0 +1,5 @@
+
+@import 'tailwindcss';
+@theme{--color-brand:#e60000;--color-brand-dark:#bd0000;--color-ink:#333333;--color-grey:#666666;--color-mist:#f4f4f4;--color-line:#e5e5e5}
+html{scroll-behavior:smooth}body{background:#fff;color:#333;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+section[id]{scroll-margin-top:84px}
