@@ -27,7 +27,7 @@
 模拟演示（示例文章）：
 
 <div align="center">
-<img src="docs/assets/demo-edit.webp" alt="编辑与自动预检" width="240">
+<img src="docs/assets/demo-edit.png" alt="编辑与自动预检" width="240">
 </div>
 
 <details>
@@ -36,9 +36,9 @@
 <br>
 
 <div align="center">
-<img src="docs/assets/demo-cover.webp" alt="封面选择" width="240">
-<img src="docs/assets/demo-progress.webp" alt="导入进度" width="240">
-<img src="docs/assets/demo-settings.webp" alt="设置" width="240">
+<img src="docs/assets/demo-cover.png" alt="封面选择" width="240">
+<img src="docs/assets/demo-progress.png" alt="导入进度" width="240">
+<img src="docs/assets/demo-settings.png" alt="设置" width="240">
 </div>
 
 </details>
