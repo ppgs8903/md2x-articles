@@ -1,4 +1,4 @@
-import { d as Wrap, i as doc } from "./router-CALxqdZb.js";
+import { f as Wrap, i as doc } from "./router-CGxDkNtW.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 // src/routes/privacy.tsx?tsr-split=component
 function Legal() {

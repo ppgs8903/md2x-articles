@@ -661,7 +661,7 @@ function getSerovalPlugins(routerPlugins) {
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("./assets/_tanstack-start-manifest_v-Drrcje8I.js");
+	const { tsrStartManifest } = await import("./assets/_tanstack-start-manifest_v-DdCAkXDV.js");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -1858,7 +1858,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./assets/router-CALxqdZb.js").then((n) => n.t),
+		import("./assets/router-CGxDkNtW.js").then((n) => n.t),
 		import("./assets/start-COmmreO7.js"),
 		import("./assets/empty-plugin-adapters-CeyhLWeJ.js")
 	]);

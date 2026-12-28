@@ -1,6 +1,6 @@
-import { d as Wrap, r as doc } from "./router-CALxqdZb.js";
+import { a as doc, f as Wrap } from "./router-CGxDkNtW.js";
 import { jsx, jsxs } from "react/jsx-runtime";
-// src/routes/terms.tsx?tsr-split=component
+// src/routes/disclaimer.tsx?tsr-split=component
 function Legal() {
 	return /* @__PURE__ */ jsxs("main", { children: [/* @__PURE__ */ jsx("section", {
 		className: "grid-bg relative",

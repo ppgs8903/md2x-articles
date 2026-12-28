@@ -1,8 +1,7 @@
-
 import { createFileRoute } from '@tanstack/react-router'
 import { posts } from '../../data/site'
-import { BlogCard, Wrap } from '../../components/site'
+import { BlogCard, Masonry, Wrap, useLang } from '../../components/site'
 import { head } from '../../lib/seo'
-export const Route=createFileRoute('/blog/')({head:()=>head('博客 — md2x-articles','Markdown 导入 X 长文教程、导入节奏说明、X Articles 改版适配。','/blog/'),component:Blog})
-function Blog(){return <main ><section className="grid-bg relative"><Wrap className="py-16 sm:py-20"><h1 className="text-5xl font-bold">博客</h1><p className="mt-4 text-lg text-grey">教程与原理，不编用户数。</p></Wrap></section>
-<Wrap className="grid gap-6 py-14 md:grid-cols-3">{posts.map(p=><BlogCard key={p.slug} p={p}/>)}</Wrap></main>}
+export const Route=createFileRoute('/blog/')({head:()=>head('Blog — md2x-articles','How to import Markdown into X Articles, why images go one at a time, and what the Lexical redesign broke.','/blog/'),component:Blog})
+function Blog(){const{t}=useLang();return <main><section className="grid-bg relative"><Wrap className="py-12 sm:py-16"><h1 className="text-4xl font-bold sm:text-5xl">{t('blog.title')}</h1><p className="mt-3 text-lg text-grey">{t('blog.sub')}</p></Wrap></section>
+<Wrap className="py-10"><Masonry>{posts.map((p,i)=><BlogCard key={p.slug} p={p} index={i}/>)}</Masonry></Wrap></main>}
