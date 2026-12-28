@@ -1,5 +1,10 @@
-
 @import 'tailwindcss';
-@theme{--color-brand:#e60000;--color-brand-dark:#bd0000;--color-ink:#333333;--color-grey:#666666;--color-mist:#f4f4f4;--color-line:#e5e5e5}
-html{scroll-behavior:smooth}body{background:#fff;color:#333;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+@theme{--color-brand:#ff6b1a;--color-brand-dark:#e85a0c;--color-ink:#fafafa;--color-grey:#a8a8b3;--color-mist:#141417;--color-panel:#101013;--color-line:#26262c;--color-bg:#09090b}
+html{scroll-behavior:smooth}body{background:#09090b;color:#fafafa;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 section[id]{scroll-margin-top:84px}
+.grid-bg{background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-track{animation:marquee 32s linear infinite}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+.marquee-mask{mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
