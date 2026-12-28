@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the zip to
+        required: true
+        default: v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: |
+          node test/markdown.test.js
+          node test/picker.test.js
+          node test/connection.test.js
+
+      - name: Build side panel
+        run: npm run build
+
+      - name: Package extension zip
+        run: |
+          zip -r md2x-articles.zip manifest.json background.js content.js injector.js markdown.js shared.js sidepanel.html assets icons README.md README.zh-CN.md -x '*.map'
+          sha256sum md2x-articles.zip > md2x-articles.zip.sha256
+          unzip -l md2x-articles.zip
+          cat md2x-articles.zip.sha256
+
+      - name: Upload zip to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.tag }}" md2x-articles.zip md2x-articles.zip.sha256 --clobber
