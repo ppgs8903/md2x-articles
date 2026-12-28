@@ -1,23 +1,21 @@
 name: Release
 
+# Push a release branch (e.g. release/v1.0.0) and this workflow scans,
+# packages the extension zip, and publishes the GitHub Release automatically.
 on:
+  push:
+    branches:
+      - 'release/**'
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Release tag to attach the zip to
-        required: true
-        default: v1.0.0
 
 permissions:
   contents: write
 
 jobs:
-  package:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.tag }}
 
       - uses: actions/setup-node@v4
         with:
@@ -27,11 +25,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Unit tests
+      - name: Scan - unit tests
         run: |
           node test/markdown.test.js
           node test/picker.test.js
           node test/connection.test.js
+
+      - name: Scan - manifest and permissions check
+        run: |
+          node -e "
+            const m = require('./manifest.json');
+            const p = require('./package.json');
+            if (m.manifest_version !== 3) throw new Error('manifest_version must be 3');
+            if (m.version !== p.version) throw new Error('manifest/package version mismatch: ' + m.version + ' vs ' + p.version);
+            const allowed = ['sidePanel', 'storage', 'scripting'];
+            for (const perm of m.permissions) if (!allowed.includes(perm)) throw new Error('unexpected permission: ' + perm);
+            const hosts = m.host_permissions || [];
+            if (hosts.length !== 1 || hosts[0] !== '*://x.com/*') throw new Error('host_permissions must be x.com only: ' + hosts);
+            const branch = process.env.GITHUB_REF_NAME || '';
+            if (branch.startsWith('release/v') && branch.slice('release/v'.length) !== m.version)
+              throw new Error('branch ' + branch + ' does not match manifest version ' + m.version);
+            console.log('manifest OK, version', m.version, 'permissions', m.permissions.join(','));
+          "
 
       - name: Build side panel
         run: npm run build
@@ -43,7 +58,18 @@ jobs:
           unzip -l md2x-articles.zip
           cat md2x-articles.zip.sha256
 
-      - name: Upload zip to release
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ inputs.tag }}" md2x-articles.zip md2x-articles.zip.sha256 --clobber
+        run: |
+          VERSION="$(node -p "require('./manifest.json').version")"
+          TAG="v${VERSION}"
+          TITLE="md2x-articles ${TAG}"
+          echo "Publishing ${TITLE} from ${GITHUB_REF_NAME} (${GITHUB_SHA})"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release edit "${TAG}" --title "${TITLE}" --notes-file .github/release-notes.md --draft=false --prerelease=false
+            gh release upload "${TAG}" md2x-articles.zip md2x-articles.zip.sha256 --clobber
+          else
+            gh release create "${TAG}" md2x-articles.zip md2x-articles.zip.sha256 --title "${TITLE}" --notes-file .github/release-notes.md --target "${GITHUB_SHA}"
+          fi
+          gh release view "${TAG}"
