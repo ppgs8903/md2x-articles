@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>md2x-articles — Markdown 导入 X 长文</title>
+<meta name="description" content="把 Markdown 一键导入 X Articles：标题、格式、图片、封面、链接全部落入。串行慢速上传，Crop 与发布由你自己点。">
+<meta property="og:title" content="md2x-articles — Markdown 导入 X 长文">
+<meta property="og:description" content="Markdown → X Articles，格式图片封面一次到位。">
+<meta property="og:image" content="https://ppgs8903.github.io/md2x-articles/assets/demo-edit.png">
+<meta property="og:url" content="https://ppgs8903.github.io/md2x-articles/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://ppgs8903.github.io/md2x-articles/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "md2x-articles", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome", "description": "把 Markdown 一键导入 X Articles 长文的 Chrome 扩展：格式、图片、封面、链接按原文顺序落入。", "url": "https://ppgs8903.github.io/md2x-articles/"}</script>
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{--bg:#0b0b0f;--card:#15151c;--line:#26262f;--text:#f5f5f7;--muted:#a1a1aa;--accent:#f97316;--radius:16px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(11,11,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:12px;height:64px}
+.nav img{width:36px;height:36px;border-radius:9px}
+.nav b{font-size:18px}.nav span{color:var(--muted);font-size:13px}
+.nav .sp{flex:1}.nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}
+.nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:10px 22px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)!important}
+.hero{padding:88px 0 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.15;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);margin:20px 0 28px;font-size:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:16px;color:var(--muted)}
+.hero img.shot{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--line)}
+section{padding:64px 0}
+section h2{font-size:32px;letter-spacing:-.01em;margin-bottom:12px}
+section .sub{color:var(--muted);margin-bottom:36px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{font-size:17px;margin-bottom:8px}.card p{color:var(--muted);font-size:14px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.shots figure{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.shots img{width:100%;display:block}.shots figcaption{padding:12px 16px;color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:12px}
+.step p{color:var(--muted);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--muted);margin-top:8px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;line-height:2}footer a{color:var(--muted)}footer a:hover{color:var(--text)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:56px 0 40px}.nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<img src="assets/icon.png" alt="md2x-articles">
+<div><b>md2x-articles</b> <span>Markdown → X 文章</span></div>
+<div class="sp"></div>
+<a href="#features">功能</a><a href="blog/">博客</a><a href="#shots">截图</a><a href="#install">安装</a><a href="#faq">FAQ</a>
+<a class="btn" href="md2x-articles.zip" download>下载 v1.0.0</a>
+</div></header>
+
+<div class="wrap hero">
+<div>
+<h1>Markdown 写好，<br><em>一键导入 X 长文</em></h1>
+<p>标题、标题层级、粗体、列表、引用、链接、图片、封面——按原文顺序落入 X Articles 编辑器。图片串行慢速上传，Crop 和最后发布由你自己点。</p>
+<div class="cta"><a class="btn" href="md2x-articles.zip" download>下载插件 zip</a><a class="btn ghost" href="#install">安装步骤</a></div>
+<small>Chrome 扩展 · v1.0.0 · 免费 · 不收集数据</small>
+</div>
+<img class="shot" src="assets/demo-edit.png" alt="md2x-articles 侧边栏" width="840" height="1200" loading="eager" fetchpriority="high" decoding="async">
+</div>
+
+<section id="features"><div class="wrap">
+<h2>为新版 X 编辑器而做</h2>
+<p class="sub">2026 年 12 月 X 改版 Articles 编辑器（Lexical）后旧工具失效。md2x-articles 按新版结构重新实现，导入前自动预检，结构对不上就停下不上传。</p>
+<div class="grid">
+<div class="card"><h3>格式保真</h3><p>标题层级、粗体、斜体、列表、引用、分割线、链接逐项检测，降级会在报告里标明。</p></div>
+<div class="card"><h3>图片串行上传</h3><p>本地文件夹自动匹配相对路径图片，严格串行、1–6 秒随机间隔，每图只传一次，说明写进 caption。</p></div>
+<div class="card"><h3>封面可选</h3><p>默认首图作封面，也可从已匹配图片里选、单独选本地文件，或不用封面。</p></div>
+<div class="card"><h3>自动预检</h3><p>打开侧边栏就检测编辑器连接、结构、图片匹配和已有内容；改版结构不符停止导入。</p></div>
+<div class="card"><h3>进度与停止</h3><p>导入进度条到 100%，显示第几张图；随时停止，锁自动释放。</p></div>
+<div class="card"><h3>日志分级</h3><p>DEBUG/INFO/WARN/ERROR 四级，默认只显示 ERROR，可复制诊断、下载、清理。</p></div>
+</div></div></section>
+
+<section id="shots"><div class="wrap">
+<h2>界面截图</h2><p class="sub">响应式侧边栏，窄宽自适应；四种主题可选。</p>
+<div class="shots">
+<figure><img src="assets/demo-edit.png" width="840" height="1200" loading="lazy" decoding="async" alt="Markdown 编辑与自动预检演示图"><figcaption>编辑与自动预检（模拟演示）</figcaption></figure>
+<figure><img src="assets/demo-cover.png" width="840" height="1200" loading="lazy" decoding="async" alt="封面选择演示图"><figcaption>封面选择：已匹配图片或单独选（模拟演示）</figcaption></figure>
+<figure><img src="assets/demo-progress.png" width="840" height="1200" loading="lazy" decoding="async" alt="导入进度演示图"><figcaption>导入进度与停止（模拟演示）</figcaption></figure>
+<figure><img src="assets/demo-settings.png" width="840" height="1200" loading="lazy" decoding="async" alt="设置演示图"><figcaption>间隔与日志设置（模拟演示）</figcaption></figure>
+</div></div></section>
+
+<section id="install"><div class="wrap">
+<h2>一分钟装好</h2><p class="sub">开发者模式加载，不用上架商店。</p>
+<div class="steps">
+<div class="step"><h3>下载解压</h3><p>下载 md2x-articles.zip 并解压到一个文件夹。</p></div>
+<div class="step"><h3>打开扩展页</h3><p>Chrome 地址栏输入 chrome://extensions，打开右上角开发者模式。</p></div>
+<div class="step"><h3>加载已解压</h3><p>点「加载已解压的扩展程序」，选解压出的文件夹。</p></div>
+<div class="step"><h3>导入文章</h3><p>打开 X Articles 编辑页，点插件图标，导入 .md 连接图片文件夹，点导入到 X。</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2>使用说明</h2>
+<p class="sub">图片串行上传，间隔可在设置中调整（默认 1–6 秒随机）；正文分段写入。只操作你已打开的编辑页，不自动发布；页面出现平台提示时队列停下，请手动处理。Crop 确认和最后 Publish 都由你自己点。</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>常见问题</h2><p class="sub">说 plain 的。</p>
+<details><summary>图片为什么要连接文件夹？</summary><p>Markdown 里只有相对路径，浏览器安全限制下插件不能静默读你的本地文件夹。首次授权一次，之后记住，点连接时弹窗定位到 Markdown 所在目录。</p></details>
+<details><summary>会不会每张图传两次？</summary><p>单通道只赋值一次，日志记录每图 assign 次数和增量；增量大于 1 自动删多余。</p></details>
+<details><summary>X 再改版怎么办？</summary><p>预检发现编辑器结构与已知结构不符会停止导入并报告，不盲目上传。</p></details>
+<details><summary>数据去哪了？</summary><p>全部本地处理，不上传服务器。远程图片只从原文链接下载。</p></details>
+</div></section>
+
+<footer><div class="wrap">md2x-articles v1.0.0 · Markdown → X Articles · 与 X Corp. 无关<br><a href="privacy.html">隐私政策 Privacy</a> · <a href="terms.html">服务条款 Terms</a> · <a href="disclaimer.html">免责声明 Disclaimer</a></div></footer>
+</body>
+</html>
