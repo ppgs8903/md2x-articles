@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, ChevronLeft, ChevronRight, Download } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Columns3, Download, LayoutGrid, List } from 'lucide-react'
 import { BASE, postsEn, shots, type Post } from '../data/site'
 import i18n, { initLang } from '../lib/i18n'
 export const useLang=()=>{const{t,i18n:ii}=useTranslation();return{t,lang:(ii.language==='zh'?'zh':'en') as 'en'|'zh'}}
@@ -12,7 +12,7 @@ return <div className="flex items-center rounded-full border border-line p-0.5 t
 {(['en','zh'] as const).map(l=><button key={l} onClick={()=>set(l)} aria-pressed={lang===l} className={`rounded-full px-2.5 py-1 ${lang===l?'bg-mist text-ink':'text-grey hover:text-ink'}`}>{l==='en'?'EN':'中文'}</button>)}</div>}
 export function Header(){const{t}=useLang();useEffect(()=>{initLang()},[])
 return <header className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur"><Wrap className="flex h-14 items-center gap-3">
-<a href={`${BASE}/`} className="flex min-w-0 items-center gap-2.5"><img src={`${BASE}/assets/icon.png`} alt="" width={36} height={36} className="rounded-lg"/><span className="whitespace-nowrap text-base font-bold sm:text-lg">md2x-articles</span><span className="hidden text-sm text-grey lg:inline">{t('nav.tag')}</span></a>
+<a href={`${BASE}/`} className="flex min-w-0 items-center gap-2.5"><img src={`${BASE}/assets/icon.png`} alt="" width={36} height={36} className="rounded-lg"/><span className="hidden whitespace-nowrap text-base font-bold min-[480px]:inline sm:text-lg">md2x-articles</span><span className="hidden text-sm text-grey lg:inline">{t('nav.tag')}</span></a>
 <nav className="ml-auto flex shrink-0 items-center gap-3 whitespace-nowrap text-[15px] font-medium sm:gap-5" aria-label="Main">
 <a className="hidden hover:text-brand md:inline" href={`${BASE}/#features`}>{t('nav.features')}</a>
 <Link className="hover:text-brand" to="/blog">{t('nav.blog')}</Link>
@@ -59,11 +59,33 @@ style={{transform:`translateX(calc(-50% + ${d*58}%)) scale(${d===0?1:0.88})`,opa
 <div className="mt-1 flex items-center justify-center gap-1.5">{shots.map((x,n)=><button key={x.src} aria-label={`${n+1}`} onClick={()=>go(n)} className="py-2"><span className={`block h-1.5 rounded-full transition-all duration-300 ${n===i?'w-10 bg-brand':'w-4 bg-line hover:bg-grey'}`}/></button>)}</div>
 </div>}
 const imgH=['h-44','h-28','h-56','h-36']
-export const BlogCard=({p,index=0}:{p:Post;index?:number})=>{const{t,lang}=useLang();const c=lang==='en'?postsEn[p.slug]:p
-return <article className="mb-4 break-inside-avoid overflow-hidden rounded-3xl border border-line bg-panel hover:border-brand/60">
-<Link to="/blog/$slug" params={{slug:p.slug}} className="grid-bg block bg-mist p-3"><img src={`${BASE}/assets/${p.img}.webp`} alt="" width={560} height={800} loading="lazy" className={`mx-auto ${imgH[index%4]} w-auto rounded-xl ring-1 ring-line`}/></Link>
-<div className="p-4"><time className="text-sm font-medium text-brand">{p.date}</time>
+export type BlogLayout='grid'|'list'|'masonry'
+export const BlogCard=({p,index=0,variant='masonry'}:{p:Post;index?:number;variant?:BlogLayout})=>{const{t,lang}=useLang();const c=lang==='en'?postsEn[p.slug]:p
+const img=(cls:string)=><img src={`${BASE}/assets/${p.img}.webp`} alt="" width={560} height={800} loading="lazy" className={cls}/>
+const body=(extra='',readCls='mt-3')=><div className={`p-4 ${extra}`}><time className="text-sm font-medium text-brand">{p.date}</time>
 <h3 className="mt-2 text-xl font-bold leading-snug"><Link className="hover:text-brand" to="/blog/$slug" params={{slug:p.slug}}>{c.title}</Link></h3>
 <p className="mt-2 text-sm leading-6 text-grey">{c.desc}</p>
-<Link className="mt-3 inline-flex items-center gap-1.5 font-semibold text-brand" to="/blog/$slug" params={{slug:p.slug}}>{t('blog.read')}<ArrowRight size={16}/></Link></div></article>}
+<Link className={`${readCls} inline-flex items-center gap-1.5 font-semibold text-brand`} to="/blog/$slug" params={{slug:p.slug}}>{t('blog.read')}<ArrowRight size={16}/></Link></div>
+if(variant==='list')return <article className="flex overflow-hidden rounded-3xl border border-line bg-panel hover:border-brand/60">
+<Link to="/blog/$slug" params={{slug:p.slug}} className="grid-bg grid w-24 shrink-0 place-items-center bg-mist p-2 sm:w-44 sm:p-3">{img('h-28 w-auto rounded-xl ring-1 ring-line sm:h-36')}</Link>
+{body('min-w-0 self-center')}</article>
+if(variant==='grid')return <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-panel hover:border-brand/60">
+<Link to="/blog/$slug" params={{slug:p.slug}} className="grid-bg grid h-44 place-items-center bg-mist p-3">{img('h-36 w-auto rounded-xl ring-1 ring-line')}</Link>
+{body('flex flex-1 flex-col','mt-auto pt-3')}</article>
+return <article className="mb-4 break-inside-avoid overflow-hidden rounded-3xl border border-line bg-panel hover:border-brand/60">
+<Link to="/blog/$slug" params={{slug:p.slug}} className="grid-bg block bg-mist p-3">{img(`mx-auto ${imgH[index%4]} w-auto rounded-xl ring-1 ring-line`)}</Link>
+{body()}</article>}
 export const Masonry=({children}:{children:ReactNode})=><div className="columns-1 gap-4 sm:columns-2 lg:columns-3">{children}</div>
+const layoutOpts=[{id:'grid',icon:LayoutGrid},{id:'list',icon:List},{id:'masonry',icon:Columns3}] as const
+export function BlogPosts({items}:{items:Post[]}){const{t}=useLang();const[layout,setLayout]=useState<BlogLayout>('masonry')
+useEffect(()=>{try{const s=localStorage.getItem('md2x-blog-layout');if(s==='grid'||s==='list'||s==='masonry')setLayout(s)}catch{}},[])
+const pick=(l:BlogLayout)=>{setLayout(l);try{localStorage.setItem('md2x-blog-layout',l)}catch{}}
+return <div>
+<div className="mb-5 flex items-center justify-end gap-2"><span className="text-sm text-grey">{t('blog.layout')}</span>
+<div className="flex items-center rounded-full border border-line p-0.5 text-[13px] font-semibold" role="group" aria-label={t('blog.layout')}>
+{layoutOpts.map(({id,icon:Icon})=><button key={id} onClick={()=>pick(id)} aria-pressed={layout===id} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 ${layout===id?'bg-mist text-ink':'text-grey hover:text-ink'}`}><Icon size={15}/>{t(`blog.${id}`)}</button>)}
+</div></div>
+{layout==='grid'&&<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map((p,i)=><BlogCard key={p.slug} p={p} index={i} variant="grid"/>)}</div>}
+{layout==='list'&&<div className="mx-auto flex max-w-3xl flex-col gap-4">{items.map((p,i)=><BlogCard key={p.slug} p={p} index={i} variant="list"/>)}</div>}
+{layout==='masonry'&&<Masonry>{items.map((p,i)=><BlogCard key={p.slug} p={p} index={i} variant="masonry"/>)}</Masonry>}
+</div>}
