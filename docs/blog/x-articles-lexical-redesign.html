@@ -29,7 +29,7 @@ img.demo{width:100%;max-width:420px;border-radius:16px;border:1px solid var(--li
 <ul><li><b>格式丢失</b>：逐段纯文本写入会被 Lexical 合并进当前段落，标题层级消失。解决办法是把连续正文合并成一次富文本粘贴，并逐项检测标题、粗体、链接、列表是否落入。</li>
 <li><b>图片传两次</b>：新版页面里有两个相同的正文媒体上传入口，多通道叠加或误判失败重试都会让每张图出现两遍。解决办法是只保留单通道、只赋值一次，并用图片增量验证，增量大于 1 自动删多余。</li>
 <li><b>封面找不到</b>：封面上传入口在标题上方，是一个隐藏的文件框，没有明显的「Add cover」文字。按结构精确定位后才能稳定设置封面。</li></ul>
-<img class="demo" src="../assets/demo-progress.png" alt="导入进度模拟演示图">
+<img class="demo" src="../assets/demo-progress.webp" width="560" height="800" loading="lazy" decoding="async" alt="导入进度模拟演示图">
 <h2>改版保护：结构对不上就不上传</h2>
 <p>md2x-articles 打开侧边栏先自动预检编辑器结构指纹：正文、标题、封面入口、媒体入口是否与已知 Lexical 结构一致。X 再改版导致结构对不上时，插件停止导入并报告，而不是盲目往页面里灌内容把草稿弄坏。导入前还会备份已有草稿到内存，页面出现错误提示立即停队列。</p>
 <h2>给作者的建议</h2>

@@ -12,13 +12,18 @@
 
 模拟演示（示例文章）：
 
-| 编辑与预检 | 封面选择 |
-|---|---|
-| ![编辑与预检](docs/assets/demo-edit.png) | ![封面选择](docs/assets/demo-cover.png) |
+<img src="docs/assets/demo-edit.webp" alt="编辑与预检" width="320">
 
-| 导入进度 | 设置 |
-|---|---|
-| ![导入进度](docs/assets/demo-progress.png) | ![设置](docs/assets/demo-settings.png) |
+<details>
+<summary>展开更多截图（封面选择 / 导入进度 / 设置）</summary>
+
+<br>
+
+<img src="docs/assets/demo-cover.webp" alt="封面选择" width="320">
+<img src="docs/assets/demo-progress.webp" alt="导入进度" width="320">
+<img src="docs/assets/demo-settings.webp" alt="设置" width="320">
+
+</details>
 
 ## 功能
 

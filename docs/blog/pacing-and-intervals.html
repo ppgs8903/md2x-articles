@@ -23,7 +23,7 @@ img.demo{width:100%;max-width:420px;border-radius:16px;border:1px solid var(--li
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "图片串行上传与间隔设置：为什么导入要慢", "description": "解释 md2x-articles 为什么图片串行、1–6 秒随机间隔、正文慢速输入，以及间隔为什么可调。", "url": "https://ppgs8903.github.io/md2x-articles/blog/pacing-and-intervals.html", "inLanguage": "zh-CN", "author": {"@type": "Organization", "name": "md2x-articles"}}</script></head><body>
 <header><nav class="nav" aria-label="主导航"><img src="../assets/icon.png" alt="md2x-articles 图标"><b><a href="../">md2x-articles</a></b><div class="sp"></div><a href="../#features">功能</a><a href="./">博客</a><a class="btn" href="../md2x-articles.zip" download>下载 v1.0.0</a></nav></header><main class="wrap"><article><h1>图片串行上传与间隔设置：为什么导入要慢</h1><p class="meta">md2x-articles 博客 · 2026-12-28</p>
 <p>图片一张接一张串行落入编辑器，顺序和裁剪确认都更可控。md2x-articles 默认串行上传、间隔随机且可在设置中调整。这篇说明具体做法。</p>
-<img class="demo" src="../assets/demo-settings.png" alt="间隔设置模拟演示图">
+<img class="demo" src="../assets/demo-settings.webp" width="560" height="800" loading="lazy" decoding="async" alt="间隔设置模拟演示图">
 <h2>图片：严格串行，1–6 秒均匀随机</h2>
 <p>所有图片排成一条队列，一张落入编辑器、CROP 确认完成之后，才开始下一张，绝不并行。两张之间的等待是 1 到 6 秒之间的均匀随机数，不固定、不递增，设置里可以调整上下限。每张图只给编辑器的一个上传入口赋值一次，日志记录赋值次数和图片增量；如果编辑器一次插入两张，插件会自动删掉多余的一张。</p>
 <h2>正文：分段慢速，快慢随机</h2>
