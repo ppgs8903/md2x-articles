@@ -1,5 +1,5 @@
 import { Download, FileCheck2, Gauge, Images, ListChecks, ScrollText, ShieldCheck } from "lucide-react";
-import { c as Carousel, d as Wrap, f as BASE, l as Marquee, m as posts, o as BlogCard, p as features, s as Btn, u as Section } from "./router-CALxqdZb.js";
+import { c as Carousel, d as Section, f as Wrap, g as posts, h as features, l as Marquee, m as BASE, o as BlogCard, p as useLang, s as Btn, u as Masonry } from "./router-CGxDkNtW.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 // src/routes/index.tsx?tsr-split=component
 var icons = [
@@ -10,15 +10,10 @@ var icons = [
 	ShieldCheck,
 	ScrollText
 ];
-var spans = [
-	"sm:col-span-2 lg:col-span-2",
-	"",
-	"",
-	"sm:col-span-2 lg:col-span-2",
-	"",
-	"sm:col-span-2 lg:col-span-2"
-];
 function Home() {
+	const { t, lang } = useLang();
+	const steps = t("install.steps", { returnObjects: true });
+	const faq = t("faq.items", { returnObjects: true });
 	return /* @__PURE__ */ jsxs("main", { children: [
 		/* @__PURE__ */ jsxs("section", {
 			className: "grid-bg relative overflow-hidden",
@@ -28,18 +23,18 @@ function Home() {
 					/* @__PURE__ */ jsxs("h1", {
 						className: "text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl",
 						children: [
-							"Markdown 写好了？",
+							t("hero.t1"),
 							/* @__PURE__ */ jsx("br", {}),
-							"导进 ",
+							t("hero.t2a"),
 							/* @__PURE__ */ jsx("span", {
 								className: "text-brand",
-								children: "X 长文"
+								children: t("hero.t2b")
 							})
 						]
 					}),
 					/* @__PURE__ */ jsx("p", {
 						className: "mt-4 max-w-xl leading-7 text-grey",
-						children: "不用再一段一段复制粘贴。标题、格式、图片、封面按原文顺序进编辑器。Crop 和发布，你自己点。"
+						children: t("hero.sub")
 					}),
 					/* @__PURE__ */ jsxs("div", {
 						className: "mt-6 flex flex-wrap gap-3",
@@ -47,22 +42,22 @@ function Home() {
 							href: `${BASE}/md2x-articles.zip`,
 							download: true,
 							className: "inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark",
-							children: [/* @__PURE__ */ jsx(Download, { size: 18 }), "下载插件 zip"]
+							children: [/* @__PURE__ */ jsx(Download, { size: 18 }), t("hero.dl")]
 						}), /* @__PURE__ */ jsx("a", {
 							href: "#install",
 							className: "rounded-full border border-line px-6 py-3 font-bold hover:bg-mist",
-							children: "安装步骤"
+							children: t("hero.steps")
 						})]
 					}),
 					/* @__PURE__ */ jsx("p", {
 						className: "mt-4 text-sm text-grey",
-						children: "Chrome 扩展 v1.0.0 · 免费 · 在本地跑 · 不收集数据 · 不替你发布"
+						children: t("hero.meta")
 					})
 				] }), /* @__PURE__ */ jsx("div", {
 					className: "mx-auto w-full max-w-sm",
 					children: /* @__PURE__ */ jsx("img", {
 						src: `${BASE}/assets/demo-edit.webp`,
-						alt: "md2x-articles 侧边栏演示",
+						alt: "md2x-articles side panel",
 						width: 560,
 						height: 800,
 						fetchPriority: "high",
@@ -74,50 +69,42 @@ function Home() {
 		/* @__PURE__ */ jsx(Marquee, {}),
 		/* @__PURE__ */ jsx(Section, {
 			id: "shots",
-			title: "长这样",
-			sub: "侧边栏，拖多宽都行。下面是编辑、封面、进度、设置四页。",
+			title: t("shots.title"),
+			sub: t("shots.sub"),
 			children: /* @__PURE__ */ jsx(Carousel, {})
 		}),
 		/* @__PURE__ */ jsx(Section, {
 			id: "features",
-			title: "它能做什么",
-			sub: "2026 年 12 月 X 换了编辑器，旧工具都失效了。这个是按新版重写的，导之前先检查，结构对不上就不导。",
-			children: /* @__PURE__ */ jsx("div", {
-				className: "grid gap-3 sm:grid-cols-2 lg:grid-cols-3",
-				children: features.map((f, i) => {
-					const Icon = icons[i];
-					return /* @__PURE__ */ jsxs("article", {
-						className: `rounded-3xl border border-line bg-panel p-5 hover:border-brand/50 ${spans[i]}`,
-						children: [
-							/* @__PURE__ */ jsx("span", {
-								className: "grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 text-brand",
-								children: /* @__PURE__ */ jsx(Icon, { size: 21 })
-							}),
-							/* @__PURE__ */ jsx("h3", {
-								className: "mt-3 text-lg font-bold",
-								children: f.t
-							}),
-							/* @__PURE__ */ jsx("p", {
-								className: "mt-1.5 max-w-lg text-[15px] leading-6 text-grey",
-								children: f.d
-							})
-						]
-					}, f.t);
-				})
-			})
+			title: t("features.title"),
+			sub: t("features.sub"),
+			children: /* @__PURE__ */ jsx(Masonry, { children: features.map((f, i) => {
+				const Icon = icons[i];
+				return /* @__PURE__ */ jsxs("article", {
+					className: "mb-4 break-inside-avoid rounded-3xl border border-line bg-panel p-5 hover:border-brand/50",
+					children: [
+						/* @__PURE__ */ jsx("span", {
+							className: "grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 text-brand",
+							children: /* @__PURE__ */ jsx(Icon, { size: 21 })
+						}),
+						/* @__PURE__ */ jsx("h3", {
+							className: "mt-3 text-lg font-bold",
+							children: f[lang].t
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "mt-1.5 text-[15px] leading-6 text-grey",
+							children: f[lang].d
+						})
+					]
+				}, f.en.t);
+			}) })
 		}),
 		/* @__PURE__ */ jsxs(Section, {
 			id: "install",
-			title: "安装",
-			sub: "还没上架商店，用开发者模式加载，四步。",
+			title: t("install.title"),
+			sub: t("install.sub"),
 			children: [/* @__PURE__ */ jsx("ol", {
 				className: "grid gap-3 sm:grid-cols-2 lg:grid-cols-4",
-				children: [
-					["下载解压", "下载 zip，解压到一个固定文件夹，别删。"],
-					["打开扩展页", "地址栏输入 chrome://extensions，打开开发者模式。"],
-					["加载", "点「加载已解压的扩展程序」，选刚解压的文件夹。"],
-					["开始用", "打开 X 长文编辑页，点插件图标，选 .md，连上图片文件夹，点导入。"]
-				].map(([t, d], i) => /* @__PURE__ */ jsxs("li", {
+				children: steps.map(([s, d], i) => /* @__PURE__ */ jsxs("li", {
 					className: "rounded-3xl border border-line bg-panel p-5",
 					children: [
 						/* @__PURE__ */ jsx("span", {
@@ -126,43 +113,37 @@ function Home() {
 						}),
 						/* @__PURE__ */ jsx("h3", {
 							className: "mt-3 text-base font-bold",
-							children: t
+							children: s
 						}),
 						/* @__PURE__ */ jsx("p", {
 							className: "mt-1.5 text-[15px] leading-6 text-grey",
 							children: d
 						})
 					]
-				}, t))
+				}, s))
 			}), /* @__PURE__ */ jsxs("div", {
 				className: "mt-3 rounded-3xl border border-line bg-panel p-5 text-[15px] leading-6 text-grey",
 				children: [/* @__PURE__ */ jsx("b", {
 					className: "text-ink",
-					children: "两件事先说清："
-				}), "导入会清空编辑器里已有的内容，旧草稿先另存。图片一张一张传，默认间隔 1–6 秒随机，嫌慢可以在设置里改。"]
+					children: t("install.noteH")
+				}), t("install.note")]
 			})]
 		}),
 		/* @__PURE__ */ jsx(Section, {
 			id: "blog",
-			title: "博客",
-			sub: "用法和一些说明。",
-			children: /* @__PURE__ */ jsx("div", {
-				className: "grid gap-3 md:grid-cols-3",
-				children: posts.map((p) => /* @__PURE__ */ jsx(BlogCard, { p }, p.slug))
-			})
+			title: t("blog.title"),
+			sub: t("blog.sub"),
+			children: /* @__PURE__ */ jsx(Masonry, { children: posts.map((p, i) => /* @__PURE__ */ jsx(BlogCard, {
+				p,
+				index: i
+			}, p.slug)) })
 		}),
 		/* @__PURE__ */ jsxs(Section, {
 			id: "faq",
-			title: "常见问题",
-			sub: "",
+			title: t("faq.title"),
 			children: [/* @__PURE__ */ jsx("div", {
 				className: "mx-auto max-w-3xl space-y-2",
-				children: [
-					["图片为什么要连接文件夹？", "浏览器不让插件偷偷读你的文件夹。第一次授权一次，之后它记得，弹窗直接定位到 .md 所在目录。"],
-					["会不会每张图传两次？", "只用一个上传入口，每张图只传一次。传完数一下，多了自动删掉。"],
-					["X 再改版怎么办？", "先检查编辑器结构，对不上就停下告诉你，不会把草稿导坏。"],
-					["数据去哪了？", "都在你电脑上，不收集、不上传。细节看隐私政策。"]
-				].map(([q, a]) => /* @__PURE__ */ jsxs("details", {
+				children: faq.map(([q, a]) => /* @__PURE__ */ jsxs("details", {
 					className: "rounded-2xl border border-line bg-panel px-5 py-3.5",
 					children: [/* @__PURE__ */ jsx("summary", {
 						className: "cursor-pointer font-bold",
@@ -176,7 +157,7 @@ function Home() {
 				className: "mt-8 text-center",
 				children: /* @__PURE__ */ jsxs(Btn, {
 					href: `${BASE}/md2x-articles.zip`,
-					children: [/* @__PURE__ */ jsx(Download, { size: 17 }), "下载 v1.0.0"]
+					children: [/* @__PURE__ */ jsx(Download, { size: 17 }), t("dl2")]
 				})
 			})]
 		})
