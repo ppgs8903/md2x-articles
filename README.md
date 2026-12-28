@@ -4,7 +4,7 @@
 
 # md2x-articles
 
-**Import Markdown into the X Articles editor — title, formatting, images and cover, in order.**
+**Paste or open a Markdown file, get it into the X Articles editor. Title, formatting, images and cover, in the order you wrote them.**
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -20,7 +20,7 @@
 
 </div>
 
-> Independent third-party tool. Not affiliated with X Corp. It never publishes for you — crop confirmation and the final Publish click are always yours.
+> Not made by X. It fills in the editor and stops there. Crop and Publish are your clicks, not the extension's.
 
 ## Screenshots
 
@@ -43,19 +43,20 @@ Simulated demo with a sample article:
 
 </details>
 
-## Features
+## What it does
 
-| Area | What it does |
-|---|---|
-| **Import** | Paste Markdown or open a `.md` file. Title comes from frontmatter `title` or the first H1, body is written into the editor in order. |
-| **Formatting** | Headings, bold / italic / strikethrough, links, nested lists, task lists and blockquotes are preserved. |
-| **Images** | Local relative-path images are matched from a connected folder and inserted one by one at their original positions, with a configurable 1–6s random interval. |
-| **Cover** | Pick the cover from matched images, choose a separate local file, or use no cover. |
-| **Tables & code** | Tables render as images. Code blocks, dividers and LaTeX degrade gracefully and are flagged honestly in the report. |
-| **Precheck** | Opening the side panel auto-checks the editor structure. If X has redesigned it, import stops instead of uploading blindly. |
-| **Progress** | Full import progress bar with percentage, image x/y and file name. Stop anytime. |
-| **Logs** | Four levels (DEBUG / INFO / WARN / ERROR, default ERROR), with copy-diagnostics, download and cleanup. |
-| **UI** | Responsive side panel, four themes plus light/dark, Chinese / English interface. |
+- Paste Markdown, or open a `.md` file. Title from frontmatter `title`, else the first H1.
+- Headings, bold/italic/strikethrough, links, nested and task lists, blockquotes: kept as written.
+- Local images: connect the image folder once, relative paths are matched for you. Images go in one at a time, 1–6s apart (random, adjustable), at the spot they were in the text.
+- Cover: first image by default. Pick another, pick a file from disk, or skip the cover.
+- Tables become images. Code blocks, dividers and LaTeX are downgraded, and the report says so.
+- Before importing it checks the editor. If X changed the editor and things don't match, it stops and tells you instead of uploading into a broken page.
+- Progress bar with percentage and image count. Stop button works mid-import.
+- Logs, four levels, ERROR by default. Copy diagnostics when something breaks.
+
+## Before you import
+
+Importing clears whatever is already in the editor, then writes. Working on an old draft? Start a new one first.
 
 ## Install
 
@@ -84,7 +85,7 @@ Import clears the editor's existing content before writing. To keep an old draft
 | `scripting` | Inject this extension's content script if the X page was not refreshed |
 | Host: `x.com` only | Find and write into the article editor |
 
-Local-first, no telemetry, no account, nothing sent to any server. It does not read cookies or tokens and does not call X private APIs.
+Everything runs in your browser. No account, no telemetry, nothing sent to a server. It doesn't read cookies or tokens, and it doesn't call X's private APIs.
 
 ## Policies
 

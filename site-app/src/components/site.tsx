@@ -28,10 +28,10 @@ export function Footer(){return <footer className="border-t border-line bg-panel
 <li><Link className="hover:text-ink" to="/disclaimer">免责声明 Disclaimer</Link></li></ul></nav>
 </Wrap><div className="border-t border-line"><Wrap className="flex flex-wrap gap-x-6 gap-y-1 py-3 text-xs text-grey/70"><span>© 2026 md2x-articles</span><span>Markdown → X Articles</span><span>独立第三方工具，非 X 官方产品</span></Wrap></div></footer>}
 export const Section=({id,title,sub,children}:{id?:string;title:string;sub?:string;children:ReactNode})=><section id={id} className="py-10 sm:py-14"><Wrap><h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>{sub&&<p className="mt-2 max-w-2xl leading-6 text-grey">{sub}</p>}<div className="mt-6">{children}</div></Wrap></section>
-const marqueeItems=[[FileText,'Markdown 导入'],[Type,'标题层级'],[ImageIcon,'图片串行上传'],[Images,'封面可选'],[ListChecks,'自动预检'],[Link2,'链接保真'],[Quote,'引用与列表'],[ShieldCheck,'本地运行'],[SlidersHorizontal,'间隔可调']] as const
+const marqueeItems=['.md 直接导入','图片一张一张传','间隔 1–6 秒随机','封面自己选','Crop 自己点','不替你发布','在本地跑','X 改版就停下'] as const
 export function Marquee(){const row=[...marqueeItems,...marqueeItems]
-return <div className="marquee-wrap marquee-mask overflow-hidden border-y border-line py-3" aria-hidden="true"><div className="marquee-track flex w-max gap-3 pr-3">
-{row.map(([Icon,t],i)=><span key={i} className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-line bg-panel px-4 py-1.5 text-sm font-medium text-grey"><Icon size={17} className="text-brand"/>{t}</span>)}
+return <div className="marquee-wrap marquee-mask overflow-hidden border-y border-line py-2.5" aria-hidden="true"><div className="marquee-track flex w-max items-center">
+{row.map((t,i)=><span key={i} className="flex items-center whitespace-nowrap text-sm text-grey"><span className="px-5">{t}</span><span className="text-brand">/</span></span>)}
 </div></div>}
 export function Carousel(){const[i,setI]=useState(0);const[paused,setPaused]=useState(false)
 useEffect(()=>{if(paused)return;const t=setInterval(()=>setI(v=>(v+1)%shots.length),3000);return()=>clearInterval(t)},[paused])
