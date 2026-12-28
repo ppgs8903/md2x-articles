@@ -1,4 +1,4 @@
-import { a as doc, f as Wrap } from "./router-CGxDkNtW.js";
+import { a as doc, p as Wrap } from "./router-CoVSTGcM.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 // src/routes/disclaimer.tsx?tsr-split=component
 function Legal() {

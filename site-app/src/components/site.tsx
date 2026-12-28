@@ -77,7 +77,7 @@ return <article className="mb-4 break-inside-avoid overflow-hidden rounded-3xl b
 {body()}</article>}
 export const Masonry=({children}:{children:ReactNode})=><div className="columns-1 gap-4 sm:columns-2 lg:columns-3">{children}</div>
 const layoutOpts=[{id:'grid',icon:LayoutGrid},{id:'list',icon:List},{id:'masonry',icon:Columns3}] as const
-export function BlogPosts({items}:{items:Post[]}){const{t}=useLang();const[layout,setLayout]=useState<BlogLayout>('masonry')
+export function BlogPosts({items}:{items:Post[]}){const{t}=useLang();const[layout,setLayout]=useState<BlogLayout>('grid')
 useEffect(()=>{try{const s=localStorage.getItem('md2x-blog-layout');if(s==='grid'||s==='list'||s==='masonry')setLayout(s)}catch{}},[])
 const pick=(l:BlogLayout)=>{setLayout(l);try{localStorage.setItem('md2x-blog-layout',l)}catch{}}
 return <div>
