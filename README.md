@@ -27,7 +27,7 @@
 Simulated demo with a sample article:
 
 <div align="center">
-<img src="docs/assets/demo-edit.webp" alt="Edit and auto precheck" width="240">
+<img src="docs/assets/demo-edit.png" alt="Edit and auto precheck" width="240">
 </div>
 
 <details>
@@ -36,9 +36,9 @@ Simulated demo with a sample article:
 <br>
 
 <div align="center">
-<img src="docs/assets/demo-cover.webp" alt="Cover picker" width="240">
-<img src="docs/assets/demo-progress.webp" alt="Import progress" width="240">
-<img src="docs/assets/demo-settings.webp" alt="Settings" width="240">
+<img src="docs/assets/demo-cover.png" alt="Cover picker" width="240">
+<img src="docs/assets/demo-progress.png" alt="Import progress" width="240">
+<img src="docs/assets/demo-settings.png" alt="Settings" width="240">
 </div>
 
 </details>
