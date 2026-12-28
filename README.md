@@ -1,76 +1,95 @@
-# md2x-articles — Markdown 导入 X 文章
+<div align="center">
 
-把 Markdown 一键写入 **X Articles 长文编辑器**的 Chrome 插件（Manifest V3，侧边栏 React + Vite，引擎原生 JS）。
+<img src="docs/assets/icon.png" alt="md2x-articles" width="96" height="96">
 
-当前版本 **1.0.0**，首个公开版本。
+# md2x-articles
 
-官网：https://ppgs8903.github.io/md2x-articles/
+**Import Markdown into the X Articles editor — title, formatting, images and cover, in order.**
 
-独立开发的第三方工具，与 X Corp. 无关。
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-## 截图
+[![Version](https://img.shields.io/badge/version-1.0.0-f97316)](https://github.com/ppgs8903/md2x-articles/releases)
+[![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
+[![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Website](https://img.shields.io/badge/website-md2x--articles-111111)](https://ppgs8903.github.io/md2x-articles/)
 
-模拟演示（示例文章）：
+[Website](https://ppgs8903.github.io/md2x-articles/) · [Blog](https://ppgs8903.github.io/md2x-articles/blog/) · [Download](https://ppgs8903.github.io/md2x-articles/md2x-articles.zip)
 
-<img src="docs/assets/demo-edit.webp" alt="编辑与预检" width="320">
+</div>
+
+> Independent third-party tool. Not affiliated with X Corp. It never publishes for you — crop confirmation and the final Publish click are always yours.
+
+## Screenshots
+
+Simulated demo with a sample article:
+
+<div align="center">
+<img src="docs/assets/demo-edit.webp" alt="Edit and auto precheck" width="320">
+</div>
 
 <details>
-<summary>展开更多截图（封面选择 / 导入进度 / 设置）</summary>
+<summary><b>More screenshots</b> — cover picker / import progress / settings</summary>
 
 <br>
 
-<img src="docs/assets/demo-cover.webp" alt="封面选择" width="320">
-<img src="docs/assets/demo-progress.webp" alt="导入进度" width="320">
-<img src="docs/assets/demo-settings.webp" alt="设置" width="320">
+<div align="center">
+<img src="docs/assets/demo-cover.webp" alt="Cover picker" width="280">
+<img src="docs/assets/demo-progress.webp" alt="Import progress" width="280">
+<img src="docs/assets/demo-settings.webp" alt="Settings" width="280">
+</div>
 
 </details>
 
-## 功能
+## Features
 
-- 粘贴或导入 `.md` 文件，标题（frontmatter `title` / 首个 H1）和正文写入编辑器
-- 格式：两级标题、粗体/斜体/删除线、链接、嵌套列表、任务列表、引用
-- 图片：本地相对路径图片连接文件夹后按原文位置逐张串行导入，间隔 1–6 秒随机可调；封面可从已匹配图片中选择、单独选本地文件，或不用封面
-- 表格渲染成图片，代码块/分割线/LaTeX 降级处理，报告中如实标注
-- 打开侧边栏自动预检编辑器结构，结构与已知不符时停止导入
-- 导入全程进度条（百分比、图片第 x/y 张、文件名），可随时停止
-- 日志四级（DEBUG/INFO/WARN/ERROR，默认 ERROR），可复制诊断、下载、清理
-- 响应式侧边栏，四主题 + 明暗，中文/英文界面
-- 永不自动发布，裁剪确认和最后发布都由你自己点
+| Area | What it does |
+|---|---|
+| **Import** | Paste Markdown or open a `.md` file. Title comes from frontmatter `title` or the first H1, body is written into the editor in order. |
+| **Formatting** | Headings, bold / italic / strikethrough, links, nested lists, task lists and blockquotes are preserved. |
+| **Images** | Local relative-path images are matched from a connected folder and inserted one by one at their original positions, with a configurable 1–6s random interval. |
+| **Cover** | Pick the cover from matched images, choose a separate local file, or use no cover. |
+| **Tables & code** | Tables render as images. Code blocks, dividers and LaTeX degrade gracefully and are flagged honestly in the report. |
+| **Precheck** | Opening the side panel auto-checks the editor structure. If X has redesigned it, import stops instead of uploading blindly. |
+| **Progress** | Full import progress bar with percentage, image x/y and file name. Stop anytime. |
+| **Logs** | Four levels (DEBUG / INFO / WARN / ERROR, default ERROR), with copy-diagnostics, download and cleanup. |
+| **UI** | Responsive side panel, four themes plus light/dark, Chinese / English interface. |
 
-## 安装
+## Install
 
-1. 从官网下载 `md2x-articles.zip` 并解压到固定文件夹
-2. Chrome 打开 `chrome://extensions`，打开「开发者模式」
-3. 点「加载已解压的扩展程序」，选择解压后的文件夹
-4. 打开 x.com → Articles → Write，点插件图标打开侧边栏
+1. Download `md2x-articles.zip` from the [website](https://ppgs8903.github.io/md2x-articles/) and unzip it to a fixed folder.
+2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
+3. Click **Load unpacked** and select the unzipped folder.
+4. Open x.com → Articles → Write, then click the extension icon to open the side panel.
 
-要求 Chrome ≥ 116。
+Requires Chrome ≥ 116.
 
-## 使用
+## Usage
 
-1. 进入文章编辑页，侧边栏自动预检
-2. 粘贴 Markdown 或导入 `.md`，本地图片连接所在文件夹
-3. 点「导入到 X」，等待进度到 100%
-4. 检查结果，自己点发布
+1. Open an article editor page — the side panel runs a precheck automatically.
+2. Paste your Markdown or import a `.md` file. For local images, connect the image folder.
+3. Click **Import to X** and wait for the progress to reach 100%.
+4. Review the result and publish it yourself.
 
-导入会先清空编辑器已有内容再写入，想保留旧内容请先新建草稿。
+Import clears the editor's existing content before writing. To keep an old draft, start a new one first.
 
-## 权限
+## Permissions & privacy
 
-- `sidePanel`：侧边栏界面
-- `storage`：本机保存草稿、设置、记录
-- `scripting`：未刷新 X 页面时注入本插件的 content script
-- 站点权限只有 `x.com`
+| Permission | Why |
+|---|---|
+| `sidePanel` | The side panel UI |
+| `storage` | Drafts, settings and history, stored locally |
+| `scripting` | Inject this extension's content script if the X page was not refreshed |
+| Host: `x.com` only | Find and write into the article editor |
 
-本地优先、无遥测、无账号、不向任何服务器发送数据，不读 cookie/token，不调用 X 私有 API。
+Local-first, no telemetry, no account, nothing sent to any server. It does not read cookies or tokens and does not call X private APIs.
 
-## 协议
+## Policies
 
-- 隐私政策：https://ppgs8903.github.io/md2x-articles/privacy.html
-- 服务条款：https://ppgs8903.github.io/md2x-articles/terms.html
-- 免责声明：https://ppgs8903.github.io/md2x-articles/disclaimer.html
+- [Privacy Policy](https://ppgs8903.github.io/md2x-articles/privacy.html)
+- [Terms of Service](https://ppgs8903.github.io/md2x-articles/terms.html)
+- [Disclaimer](https://ppgs8903.github.io/md2x-articles/disclaimer.html)
 
-## 开发
+## Development
 
 ```bash
 npm install
@@ -80,4 +99,4 @@ node test/picker.test.js
 node test/connection.test.js
 ```
 
-技术栈：React 18 + Zustand + TanStack Query/Virtual + React Hook Form + Zod，引擎原生 JS。
+Stack: React 18 + Zustand + TanStack Query/Virtual + React Hook Form + Zod for the panel, plain JS for the import engine.
