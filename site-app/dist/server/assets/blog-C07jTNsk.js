@@ -1,4 +1,4 @@
-import { f as Wrap, g as posts, o as BlogCard, p as useLang, u as Masonry } from "./router-CGxDkNtW.js";
+import { _ as posts, m as useLang, p as Wrap, s as BlogPosts } from "./router-CoVSTGcM.js";
 import { jsx, jsxs } from "react/jsx-runtime";
 // src/routes/blog/index.tsx?tsr-split=component
 function Blog() {
@@ -17,10 +17,7 @@ function Blog() {
 		})
 	}), /* @__PURE__ */ jsx(Wrap, {
 		className: "py-10",
-		children: /* @__PURE__ */ jsx(Masonry, { children: posts.map((p, i) => /* @__PURE__ */ jsx(BlogCard, {
-			p,
-			index: i
-		}, p.slug)) })
+		children: /* @__PURE__ */ jsx(BlogPosts, { items: posts })
 	})] });
 }
 export { Blog as component };

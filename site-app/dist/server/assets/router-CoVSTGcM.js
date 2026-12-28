@@ -1,7 +1,7 @@
 import { HeadContent, Link, Scripts, createFileRoute, createRootRoute, createRouter, lazyRouteComponent, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { initReactI18next, useTranslation } from "react-i18next";
-import { ArrowRight, ChevronLeft, ChevronRight, Download } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Columns3, Download, LayoutGrid, List } from "lucide-react";
 import i18n from "i18next";
 import { jsx, jsxs } from "react/jsx-runtime";
 // \0rolldown/runtime.js
@@ -432,7 +432,11 @@ var en = {
 		read: "Read",
 		more: "Keep reading",
 		back: "← Blog",
-		all: "All posts"
+		all: "All posts",
+		layout: "Layout",
+		grid: "Grid",
+		list: "List",
+		masonry: "Masonry"
 	},
 	faq: {
 		title: "Questions",
@@ -514,7 +518,11 @@ var zh = {
 		read: "阅读全文",
 		more: "继续阅读",
 		back: "← 博客",
-		all: "全部文章"
+		all: "全部文章",
+		layout: "布局",
+		grid: "网格",
+		list: "列表",
+		masonry: "瀑布流"
 	},
 	faq: {
 		title: "常见问题",
@@ -628,7 +636,7 @@ function Header() {
 						className: "rounded-lg"
 					}),
 					/* @__PURE__ */ jsx("span", {
-						className: "whitespace-nowrap text-base font-bold sm:text-lg",
+						className: "hidden whitespace-nowrap text-base font-bold min-[480px]:inline sm:text-lg",
 						children: "md2x-articles"
 					}),
 					/* @__PURE__ */ jsx("span", {
@@ -938,57 +946,147 @@ var imgH = [
 	"h-56",
 	"h-36"
 ];
-var BlogCard = ({ p, index = 0 }) => {
+var BlogCard = ({ p, index = 0, variant = "masonry" }) => {
 	const { t, lang } = useLang();
 	const c = lang === "en" ? postsEn[p.slug] : p;
+	const img = (cls) => /* @__PURE__ */ jsx("img", {
+		src: `${BASE}/assets/${p.img}.webp`,
+		alt: "",
+		width: 560,
+		height: 800,
+		loading: "lazy",
+		className: cls
+	});
+	const body = (extra = "", readCls = "mt-3") => /* @__PURE__ */ jsxs("div", {
+		className: `p-4 ${extra}`,
+		children: [
+			/* @__PURE__ */ jsx("time", {
+				className: "text-sm font-medium text-brand",
+				children: p.date
+			}),
+			/* @__PURE__ */ jsx("h3", {
+				className: "mt-2 text-xl font-bold leading-snug",
+				children: /* @__PURE__ */ jsx(Link, {
+					className: "hover:text-brand",
+					to: "/blog/$slug",
+					params: { slug: p.slug },
+					children: c.title
+				})
+			}),
+			/* @__PURE__ */ jsx("p", {
+				className: "mt-2 text-sm leading-6 text-grey",
+				children: c.desc
+			}),
+			/* @__PURE__ */ jsxs(Link, {
+				className: `${readCls} inline-flex items-center gap-1.5 font-semibold text-brand`,
+				to: "/blog/$slug",
+				params: { slug: p.slug },
+				children: [t("blog.read"), /* @__PURE__ */ jsx(ArrowRight, { size: 16 })]
+			})
+		]
+	});
+	if (variant === "list") return /* @__PURE__ */ jsxs("article", {
+		className: "flex overflow-hidden rounded-3xl border border-line bg-panel hover:border-brand/60",
+		children: [/* @__PURE__ */ jsx(Link, {
+			to: "/blog/$slug",
+			params: { slug: p.slug },
+			className: "grid-bg grid w-24 shrink-0 place-items-center bg-mist p-2 sm:w-44 sm:p-3",
+			children: img("h-28 w-auto rounded-xl ring-1 ring-line sm:h-36")
+		}), body("min-w-0 self-center")]
+	});
+	if (variant === "grid") return /* @__PURE__ */ jsxs("article", {
+		className: "flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-panel hover:border-brand/60",
+		children: [/* @__PURE__ */ jsx(Link, {
+			to: "/blog/$slug",
+			params: { slug: p.slug },
+			className: "grid-bg grid h-44 place-items-center bg-mist p-3",
+			children: img("h-36 w-auto rounded-xl ring-1 ring-line")
+		}), body("flex flex-1 flex-col", "mt-auto pt-3")]
+	});
 	return /* @__PURE__ */ jsxs("article", {
 		className: "mb-4 break-inside-avoid overflow-hidden rounded-3xl border border-line bg-panel hover:border-brand/60",
 		children: [/* @__PURE__ */ jsx(Link, {
 			to: "/blog/$slug",
 			params: { slug: p.slug },
 			className: "grid-bg block bg-mist p-3",
-			children: /* @__PURE__ */ jsx("img", {
-				src: `${BASE}/assets/${p.img}.webp`,
-				alt: "",
-				width: 560,
-				height: 800,
-				loading: "lazy",
-				className: `mx-auto ${imgH[index % 4]} w-auto rounded-xl ring-1 ring-line`
-			})
-		}), /* @__PURE__ */ jsxs("div", {
-			className: "p-4",
-			children: [
-				/* @__PURE__ */ jsx("time", {
-					className: "text-sm font-medium text-brand",
-					children: p.date
-				}),
-				/* @__PURE__ */ jsx("h3", {
-					className: "mt-2 text-xl font-bold leading-snug",
-					children: /* @__PURE__ */ jsx(Link, {
-						className: "hover:text-brand",
-						to: "/blog/$slug",
-						params: { slug: p.slug },
-						children: c.title
-					})
-				}),
-				/* @__PURE__ */ jsx("p", {
-					className: "mt-2 text-sm leading-6 text-grey",
-					children: c.desc
-				}),
-				/* @__PURE__ */ jsxs(Link, {
-					className: "mt-3 inline-flex items-center gap-1.5 font-semibold text-brand",
-					to: "/blog/$slug",
-					params: { slug: p.slug },
-					children: [t("blog.read"), /* @__PURE__ */ jsx(ArrowRight, { size: 16 })]
-				})
-			]
-		})]
+			children: img(`mx-auto ${imgH[index % 4]} w-auto rounded-xl ring-1 ring-line`)
+		}), body()]
 	});
 };
 var Masonry = ({ children }) => /* @__PURE__ */ jsx("div", {
 	className: "columns-1 gap-4 sm:columns-2 lg:columns-3",
 	children
 });
+var layoutOpts = [
+	{
+		id: "grid",
+		icon: LayoutGrid
+	},
+	{
+		id: "list",
+		icon: List
+	},
+	{
+		id: "masonry",
+		icon: Columns3
+	}
+];
+function BlogPosts({ items }) {
+	const { t } = useLang();
+	const [layout, setLayout] = useState("grid");
+	useEffect(() => {
+		try {
+			const s = localStorage.getItem("md2x-blog-layout");
+			if (s === "grid" || s === "list" || s === "masonry") setLayout(s);
+		} catch {}
+	}, []);
+	const pick = (l) => {
+		setLayout(l);
+		try {
+			localStorage.setItem("md2x-blog-layout", l);
+		} catch {}
+	};
+	return /* @__PURE__ */ jsxs("div", { children: [
+		/* @__PURE__ */ jsxs("div", {
+			className: "mb-5 flex items-center justify-end gap-2",
+			children: [/* @__PURE__ */ jsx("span", {
+				className: "text-sm text-grey",
+				children: t("blog.layout")
+			}), /* @__PURE__ */ jsx("div", {
+				className: "flex items-center rounded-full border border-line p-0.5 text-[13px] font-semibold",
+				role: "group",
+				"aria-label": t("blog.layout"),
+				children: layoutOpts.map(({ id, icon: Icon }) => /* @__PURE__ */ jsxs("button", {
+					onClick: () => pick(id),
+					"aria-pressed": layout === id,
+					className: `inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 ${layout === id ? "bg-mist text-ink" : "text-grey hover:text-ink"}`,
+					children: [/* @__PURE__ */ jsx(Icon, { size: 15 }), t(`blog.${id}`)]
+				}, id))
+			})]
+		}),
+		layout === "grid" && /* @__PURE__ */ jsx("div", {
+			className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-3",
+			children: items.map((p, i) => /* @__PURE__ */ jsx(BlogCard, {
+				p,
+				index: i,
+				variant: "grid"
+			}, p.slug))
+		}),
+		layout === "list" && /* @__PURE__ */ jsx("div", {
+			className: "mx-auto flex max-w-3xl flex-col gap-4",
+			children: items.map((p, i) => /* @__PURE__ */ jsx(BlogCard, {
+				p,
+				index: i,
+				variant: "list"
+			}, p.slug))
+		}),
+		layout === "masonry" && /* @__PURE__ */ jsx(Masonry, { children: items.map((p, i) => /* @__PURE__ */ jsx(BlogCard, {
+			p,
+			index: i,
+			variant: "masonry"
+		}, p.slug)) })
+	] });
+}
 // src/lib/seo.ts
 var SITE = "https://ppgs8903.github.io/md2x-articles";
 var OG_IMAGE = `${SITE}/assets/demo-edit.png`;
@@ -1034,7 +1132,7 @@ var jsonLd = (o) => [{
 	children: JSON.stringify(o)
 }];
 // src/styles.css?url
-var styles_default = "/md2x-articles/assets/styles-CtTAVR3N.css";
+var styles_default = "/md2x-articles/assets/styles-BlP7RxMq.css";
 // src/routes/__root.tsx
 var Route$6 = createRootRoute({
 	head: () => ({
@@ -1115,7 +1213,7 @@ function RootDocument({ children }) {
 	});
 }
 // src/routes/index.tsx
-var $$splitComponentImporter$5 = () => import("./routes-_sOP77uG.js");
+var $$splitComponentImporter$5 = () => import("./routes-f6LzUOCT.js");
 var Route$5 = createFileRoute("/")({
 	head: () => head("md2x-articles — Markdown to X Articles", "Put a finished Markdown draft into the X Articles editor. Title, formatting, images and cover, in order.", "/"),
 	component: lazyRouteComponent($$splitComponentImporter$5, "component")
@@ -1123,7 +1221,7 @@ var Route$5 = createFileRoute("/")({
 // src/routes/disclaimer.tsx?tsr-shared=1
 var doc$2 = legal["disclaimer"];
 // src/routes/disclaimer.tsx
-var $$splitComponentImporter$4 = () => import("./disclaimer-DjM_eiHN.js");
+var $$splitComponentImporter$4 = () => import("./disclaimer-BIbnxiKP.js");
 var Route$4 = createFileRoute("/disclaimer")({
 	head: () => head(doc$2.title + " — md2x-articles", doc$2.sections[0].p, "/disclaimer/"),
 	component: lazyRouteComponent($$splitComponentImporter$4, "component")
@@ -1131,7 +1229,7 @@ var Route$4 = createFileRoute("/disclaimer")({
 // src/routes/privacy.tsx?tsr-shared=1
 var doc$1 = legal["privacy"];
 // src/routes/privacy.tsx
-var $$splitComponentImporter$3 = () => import("./privacy-Dma60wTn.js");
+var $$splitComponentImporter$3 = () => import("./privacy-Dn7LY8RR.js");
 var Route$3 = createFileRoute("/privacy")({
 	head: () => head(doc$1.title + " — md2x-articles", doc$1.sections[0].p, "/privacy/"),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
@@ -1139,19 +1237,19 @@ var Route$3 = createFileRoute("/privacy")({
 // src/routes/terms.tsx?tsr-shared=1
 var doc = legal["terms"];
 // src/routes/terms.tsx
-var $$splitComponentImporter$2 = () => import("./terms-DBWPqjKP.js");
+var $$splitComponentImporter$2 = () => import("./terms-CexFwmnn.js");
 var Route$2 = createFileRoute("/terms")({
 	head: () => head(doc.title + " — md2x-articles", doc.sections[0].p, "/terms/"),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
 // src/routes/blog/index.tsx
-var $$splitComponentImporter$1 = () => import("./blog-D-_AvHFH.js");
+var $$splitComponentImporter$1 = () => import("./blog-C07jTNsk.js");
 var Route$1 = createFileRoute("/blog/")({
 	head: () => head("Blog — md2x-articles", "How to import Markdown into X Articles, why images go one at a time, and what the Lexical redesign broke.", "/blog/"),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
 // src/routes/blog/$slug.tsx
-var $$splitComponentImporter = () => import("./_slug-BUt2g4hl.js");
+var $$splitComponentImporter = () => import("./_slug-75vT6syQ.js");
 var Route = createFileRoute("/blog/$slug")({
 	loader: ({ params }) => {
 		const post = posts.find((p) => p.slug === params.slug);
@@ -1226,4 +1324,4 @@ function getRouter() {
 		scrollRestoration: true
 	});
 }
-export { postsEn as _, doc$2 as a, Carousel as c, Section as d, Wrap as f, posts as g, getRouter, features as h, doc$1 as i, Marquee as l, BASE as m, Route as n, BlogCard as o, useLang as p, doc as r, Btn as s, router_exports as t, Masonry as u };
+export { posts as _, doc$2 as a, Btn as c, Masonry as d, Section as f, features as g, getRouter, BASE as h, doc$1 as i, Carousel as l, useLang as m, Route as n, BlogCard as o, Wrap as p, doc as r, BlogPosts as s, router_exports as t, Marquee as u, postsEn as v };
